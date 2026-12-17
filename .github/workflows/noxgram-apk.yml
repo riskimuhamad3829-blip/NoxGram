@@ -41,6 +41,13 @@ jobs:
         with:
           packages: "platform-tools"
 
+      - name: Set up ccache
+        uses: hendrikmuhs/ccache-action@v1
+        with:
+          append-timestamp: false
+          key: noxgram-v2-native-arm
+          max-size: 5G
+
       - name: Install Android NDK 27.2.12479018
         run: |
           echo "y" | sdkmanager --install "ndk;27.2.12479018" --sdk_root=${ANDROID_SDK_ROOT} &> /dev/null
