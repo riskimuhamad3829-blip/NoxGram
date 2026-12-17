@@ -1,0 +1,43 @@
+name: Publish Compiled APK Artifact to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Workflow run ID containing the compiled APK artifact"
+        required: true
+        default: "50089198034"
+      artifact_name:
+        description: "Artifact name"
+        required: true
+        default: "NoxGram-v3.0-Universal-APK"
+      tag:
+        description: "Release tag"
+        required: true
+        default: "v3.0-latest"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download compiled APK artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p apk-out
+          gh run download "${{ inputs.run_id }}" -n "${{ inputs.artifact_name }}" -D apk-out
+          ls -lh apk-out/
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          APK=$(find apk-out -name '*.apk' | head -n 1)
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" "$APK" \
+            --title "NoxGram v3.0 (Mega Upgrade • Universal)" \
+            --notes "NoxGram v3.0 Universal APK (All Android 6.0–16, arm64-v8a + armeabi-v7a). Zero-emoji native vector UI, Full Global NoxGram Rebrand, NoxGram Premium 3D Rotating Moon, Nox Sticker Maker (image to sticker pack), Nox Magic Text (.sc/.bf/.gl/.rv/.card), Custom Status Action, No-Quote Forward, Streamer Mode, Ghost Mode & Story Stealth, Anti-Delete, Allow Screenshots (FLAG_SECURE bypass), Forced Copy, Turbo Download, Zero Ads, 5 Accounts, Timestamp Seconds, Unlocked App Icons, Anti-Kepencet Call, and Developer contact (@RISKI_STOREE)."
