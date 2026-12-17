@@ -78,25 +78,25 @@ jobs:
           ./gradlew :TMessagesProj_App:assembleAfatRelease --build-cache --no-configuration-cache
           mkdir -p noxgram-apks
           APK=$(find TMessagesProj_App/build/outputs/apk -name '*.apk' | head -n 1)
-          cp "$APK" noxgram-apks/NoxGram-v2.0-universal.apk
+          cp "$APK" noxgram-apks/NoxGram-v2.1-universal.apk
           ls -lh noxgram-apks/
 
       - name: Upload NoxGram Universal APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NoxGram-v2.0-Universal-APK
-          path: noxgram-apks/NoxGram-v2.0-universal.apk
+          name: NoxGram-v2.1-Universal-APK
+          path: noxgram-apks/NoxGram-v2.1-universal.apk
           if-no-files-found: error
 
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v2.0-latest"
+          TAG="v2.1-latest"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" noxgram-apks/NoxGram-v2.0-universal.apk --clobber
+            gh release upload "$TAG" noxgram-apks/NoxGram-v2.1-universal.apk --clobber
           else
-            gh release create "$TAG" noxgram-apks/NoxGram-v2.0-universal.apk \
-              --title "NoxGram v2.0 (Universal All-Android)" \
-              --notes "NoxGram v2.0 built on clean Official Telegram Android 13.4.6 base. Supports all Android 6.0–16 devices (arm64-v8a + armeabi-v7a). Includes Nox Settings, Ghost Mode, Allow Screenshots (FLAG_SECURE bypass), Forced Copy, Anti-Kepencet call confirmation, and custom obsidian dark icon."
+            gh release create "$TAG" noxgram-apks/NoxGram-v2.1-universal.apk \
+              --title "NoxGram v2.1 (Premium Moon Edition • Universal)" \
+              --notes "NoxGram v2.1 Universal APK (All Android 6.0–16, arm64-v8a + armeabi-v7a). Features: NoxGram Premium with 3D rotating crescent moon, Turbo Download, Zero Sponsored Ads, Unlimited Accounts (10+), Anti-Delete Messages, Ghost Mode & Story Stealth, Allow Screenshots (FLAG_SECURE bypass), Forced Copy, Timestamp with Seconds, Unlocked App Icons, Anti-Kepencet Call, and Full NoxGram Rebrand."
           fi
