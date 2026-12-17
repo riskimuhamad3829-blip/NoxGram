@@ -4441,8 +4441,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     public void sendMessage(SendMessageParams sendMessageParams) {
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
-        String message = sendMessageParams.message;
-        String caption = sendMessageParams.caption;
+        String message = NoxTextHelper.transform(sendMessageParams.message);
+        String caption = NoxTextHelper.transform(sendMessageParams.caption);
         TLRPC.MessageMedia location = sendMessageParams.location;
         TLRPC.TL_photo photo = sendMessageParams.photo;
         VideoEditedInfo videoEditedInfo = sendMessageParams.videoEditedInfo;

@@ -134,20 +134,20 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         MessagesController.getGlobalMainSettings().edit().putLong("intro_crashed_time", System.currentTimeMillis()).apply();
 
         titles = new CharSequence[]{
-                null,
-                LocaleController.getString(R.string.Page2Title),
-                LocaleController.getString(R.string.Page3Title),
-                LocaleController.getString(R.string.Page5Title),
-                LocaleController.getString(R.string.Page4Title),
-                LocaleController.getString(R.string.Page6Title)
+                "NoxGram",
+                "Cepat & Ringan",
+                "NoxGram Premium",
+                "Ghost Mode & Anti-Delete",
+                "Nox Tools & Sticker Maker",
+                "Dikembangkan oleh Riski"
         };
         messages = new String[]{
-                "Client Telegram cepat & aman dengan **Ghost Mode** dan **Anti-Scam**.",
-                LocaleController.getString(R.string.Page2Message),
-                LocaleController.getString(R.string.Page3Message),
-                LocaleController.getString(R.string.Page5Message),
-                LocaleController.getString(R.string.Page4Message),
-                LocaleController.getString(R.string.Page6Message)
+                "Client modern bergaya gelap dengan fitur **Stealth**, **Anti-Scam**, dan **NoxGram Premium**.",
+                "Performa **Turbo Download** dan tanpa iklan sponsor di channel publik.",
+                "Semua fitur client-side **NoxGram Premium** aktif penuh tanpa batasan.",
+                "Baca chat tanpa centang dua, simpan pesan yang dihapus, dan **bebas screenshot** bukti scam.",
+                "Ubah teks dengan **Magic Text**, atur status aksi unik, dan buat **paket stiker** langsung dari galeri.",
+                "Open-Source (GPLv3). Hubungi developer di **@RISKI_STOREE**."
         };
         return true;
     }
@@ -961,7 +961,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     }
 
     private void updateColors(boolean fromTheme) {
-        startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton2)});
+        startMessagingButtonBackground.setColors(new int[]{0xFF7B3FE4, 0xFF4776E6});
         if (logoDrawable != null) {
             logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
         }

@@ -7,6 +7,11 @@ public final class NoxConfig {
     private static final String PREFS_NAME = "noxgram_config";
     private static volatile boolean loaded = false;
 
+    public static final int ACTION_NORMAL = 0;
+    public static final int ACTION_PLAYING_GAME = 1;
+    public static final int ACTION_CHOOSING_STICKER = 2;
+    public static final int ACTION_UPLOAD_DOCUMENT = 3;
+
     private static boolean allowScreenshots = true;
     private static boolean forceCopy = true;
     private static boolean ghostMode = false;
@@ -18,6 +23,10 @@ public final class NoxConfig {
     private static boolean showSeconds = true;
     private static boolean hidePhoneNumber = true;
     private static boolean unlockAppIcons = true;
+    private static boolean magicText = true;
+    private static boolean noQuoteForward = false;
+    private static boolean streamerMode = false;
+    private static int customActionType = ACTION_NORMAL;
 
     private NoxConfig() {
     }
@@ -48,46 +57,82 @@ public final class NoxConfig {
         showSeconds = prefs.getBoolean("showSeconds", true);
         hidePhoneNumber = prefs.getBoolean("hidePhoneNumber", true);
         unlockAppIcons = prefs.getBoolean("unlockAppIcons", true);
+        magicText = prefs.getBoolean("magicText", true);
+        noQuoteForward = prefs.getBoolean("noQuoteForward", false);
+        streamerMode = prefs.getBoolean("streamerMode", false);
+        customActionType = prefs.getInt("customActionType", ACTION_NORMAL);
         loaded = true;
     }
 
-    private static void save(String key, boolean value) {
+    private static void saveBool(String key, boolean value) {
         SharedPreferences prefs = getPrefs();
         if (prefs != null) {
             prefs.edit().putBoolean(key, value).apply();
         }
     }
 
+    private static void saveInt(String key, int value) {
+        SharedPreferences prefs = getPrefs();
+        if (prefs != null) {
+            prefs.edit().putInt(key, value).apply();
+        }
+    }
+
     public static boolean allowScreenshots() { ensureLoaded(); return allowScreenshots; }
-    public static void setAllowScreenshots(boolean v) { ensureLoaded(); allowScreenshots = v; save("allowScreenshots", v); }
+    public static void setAllowScreenshots(boolean v) { ensureLoaded(); allowScreenshots = v; saveBool("allowScreenshots", v); }
 
     public static boolean forceCopy() { ensureLoaded(); return forceCopy; }
-    public static void setForceCopy(boolean v) { ensureLoaded(); forceCopy = v; save("forceCopy", v); }
+    public static void setForceCopy(boolean v) { ensureLoaded(); forceCopy = v; saveBool("forceCopy", v); }
 
     public static boolean ghostMode() { ensureLoaded(); return ghostMode; }
-    public static void setGhostMode(boolean v) { ensureLoaded(); ghostMode = v; save("ghostMode", v); }
+    public static void setGhostMode(boolean v) { ensureLoaded(); ghostMode = v; saveBool("ghostMode", v); }
 
     public static boolean confirmBeforeCall() { ensureLoaded(); return confirmBeforeCall; }
-    public static void setConfirmBeforeCall(boolean v) { ensureLoaded(); confirmBeforeCall = v; save("confirmBeforeCall", v); }
+    public static void setConfirmBeforeCall(boolean v) { ensureLoaded(); confirmBeforeCall = v; saveBool("confirmBeforeCall", v); }
 
     public static boolean antiDelete() { ensureLoaded(); return antiDelete; }
-    public static void setAntiDelete(boolean v) { ensureLoaded(); antiDelete = v; save("antiDelete", v); }
+    public static void setAntiDelete(boolean v) { ensureLoaded(); antiDelete = v; saveBool("antiDelete", v); }
 
     public static boolean noAds() { ensureLoaded(); return noAds; }
-    public static void setNoAds(boolean v) { ensureLoaded(); noAds = v; save("noAds", v); }
+    public static void setNoAds(boolean v) { ensureLoaded(); noAds = v; saveBool("noAds", v); }
 
     public static boolean turboDownload() { ensureLoaded(); return turboDownload; }
-    public static void setTurboDownload(boolean v) { ensureLoaded(); turboDownload = v; save("turboDownload", v); }
+    public static void setTurboDownload(boolean v) { ensureLoaded(); turboDownload = v; saveBool("turboDownload", v); }
 
     public static boolean unlimitedAccounts() { ensureLoaded(); return unlimitedAccounts; }
-    public static void setUnlimitedAccounts(boolean v) { ensureLoaded(); unlimitedAccounts = v; save("unlimitedAccounts", v); }
+    public static void setUnlimitedAccounts(boolean v) { ensureLoaded(); unlimitedAccounts = v; saveBool("unlimitedAccounts", v); }
 
     public static boolean showSeconds() { ensureLoaded(); return showSeconds; }
-    public static void setShowSeconds(boolean v) { ensureLoaded(); showSeconds = v; save("showSeconds", v); }
+    public static void setShowSeconds(boolean v) { ensureLoaded(); showSeconds = v; saveBool("showSeconds", v); }
 
-    public static boolean hidePhoneNumber() { ensureLoaded(); return hidePhoneNumber; }
-    public static void setHidePhoneNumber(boolean v) { ensureLoaded(); hidePhoneNumber = v; save("hidePhoneNumber", v); }
+    public static boolean hidePhoneNumber() { ensureLoaded(); return hidePhoneNumber || streamerMode; }
+    public static void setHidePhoneNumber(boolean v) { ensureLoaded(); hidePhoneNumber = v; saveBool("hidePhoneNumber", v); }
 
     public static boolean unlockAppIcons() { ensureLoaded(); return unlockAppIcons; }
-    public static void setUnlockAppIcons(boolean v) { ensureLoaded(); unlockAppIcons = v; save("unlockAppIcons", v); }
+    public static void setUnlockAppIcons(boolean v) { ensureLoaded(); unlockAppIcons = v; saveBool("unlockAppIcons", v); }
+
+    public static boolean magicText() { ensureLoaded(); return magicText; }
+    public static void setMagicText(boolean v) { ensureLoaded(); magicText = v; saveBool("magicText", v); }
+
+    public static boolean noQuoteForward() { ensureLoaded(); return noQuoteForward; }
+    public static void setNoQuoteForward(boolean v) { ensureLoaded(); noQuoteForward = v; saveBool("noQuoteForward", v); }
+
+    public static boolean streamerMode() { ensureLoaded(); return streamerMode; }
+    public static void setStreamerMode(boolean v) { ensureLoaded(); streamerMode = v; saveBool("streamerMode", v); }
+
+    public static int customActionType() { ensureLoaded(); return customActionType; }
+    public static void setCustomActionType(int v) { ensureLoaded(); customActionType = v; saveInt("customActionType", v); }
+
+    public static String getCustomActionLabel() {
+        switch (customActionType()) {
+            case ACTION_PLAYING_GAME:
+                return "Bermain Game";
+            case ACTION_CHOOSING_STICKER:
+                return "Memilih Stiker";
+            case ACTION_UPLOAD_DOCUMENT:
+                return "Mengirim Dokumen";
+            default:
+                return "Normal (Mengetik)";
+        }
+    }
 }

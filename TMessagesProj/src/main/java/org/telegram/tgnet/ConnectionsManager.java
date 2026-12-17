@@ -431,6 +431,18 @@ public class ConnectionsManager extends BaseController {
             if (object instanceof org.telegram.tgnet.tl.TL_account.updateStatus) {
                 ((org.telegram.tgnet.tl.TL_account.updateStatus) object).offline = true;
             }
+        } else if (object instanceof TLRPC.TL_messages_setTyping) {
+            int actionType = org.telegram.messenger.NoxConfig.customActionType();
+            if (actionType == org.telegram.messenger.NoxConfig.ACTION_PLAYING_GAME) {
+                ((TLRPC.TL_messages_setTyping) object).action = new TLRPC.TL_sendMessageGamePlayAction();
+            } else if (actionType == org.telegram.messenger.NoxConfig.ACTION_CHOOSING_STICKER) {
+                ((TLRPC.TL_messages_setTyping) object).action = new TLRPC.TL_sendMessageChooseStickerAction();
+            } else if (actionType == org.telegram.messenger.NoxConfig.ACTION_UPLOAD_DOCUMENT) {
+                ((TLRPC.TL_messages_setTyping) object).action = new TLRPC.TL_sendMessageUploadDocumentAction();
+            }
+        }
+        if (org.telegram.messenger.NoxConfig.noQuoteForward() && object instanceof TLRPC.TL_messages_forwardMessages) {
+            ((TLRPC.TL_messages_forwardMessages) object).drop_author = true;
         }
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("send request " + object + " with token = " + requestToken);
