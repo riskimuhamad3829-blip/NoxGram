@@ -38,7 +38,7 @@ public class NoxSettingsActivity extends UniversalFragment {
                 .setChecked(NoxConfig.turboDownload()));
         items.add(UItem.asCheck(ID_NO_ADS, "Hilangkan Iklan / Sponsor Channel")
                 .setChecked(NoxConfig.noAds()));
-        items.add(UItem.asCheck(ID_UNLIMITED_ACCOUNTS, "Unlimited Akun (Hingga 10 Akun)")
+        items.add(UItem.asCheck(ID_UNLIMITED_ACCOUNTS, "5 Akun Sekaligus (Limit Premium)")
                 .setChecked(NoxConfig.unlimitedAccounts()));
         items.add(UItem.asCheck(ID_UNLOCK_ICONS, "Buka Semua Ikon Aplikasi Premium")
                 .setChecked(NoxConfig.unlockAppIcons()));

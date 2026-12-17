@@ -111,7 +111,7 @@ public class NoxPremiumActivity extends BaseFragment {
 
         addFeatureRow(context, listContainer, "⚡ Turbo Download Speed", "Percepat download video & file besar dengan koneksi paralel maksimal.", NoxConfig.turboDownload(), NoxConfig::setTurboDownload);
         addFeatureRow(context, listContainer, "🚫 Zero Sponsored Ads", "Hilangkan semua pesan iklan / sponsor di channel publik.", NoxConfig.noAds(), NoxConfig::setNoAds);
-        addFeatureRow(context, listContainer, "👥 Unlimited Akun (10+)", "Login hingga 10 akun Telegram sekaligus tanpa batas 3 akun.", NoxConfig.unlimitedAccounts(), NoxConfig::setUnlimitedAccounts);
+        addFeatureRow(context, listContainer, "👥 5 Akun Sekaligus (Limit Premium)", "Login hingga 5 akun Telegram sekaligus tanpa batas 3 akun gratis.", NoxConfig.unlimitedAccounts(), NoxConfig::setUnlimitedAccounts);
         addFeatureRow(context, listContainer, "🛡️ Anti-Delete Messages", "Pesan yang dihapus lawan chat/scammer tetap tersimpan di HP lo.", NoxConfig.antiDelete(), NoxConfig::setAntiDelete);
         addFeatureRow(context, listContainer, "👻 Ghost Mode & Story Stealth", "Baca chat & tonton Story tanpa ketahuan, tanpa centang dua & tanpa status Online.", NoxConfig.ghostMode(), NoxConfig::setGhostMode);
         addFeatureRow(context, listContainer, "📸 Allow Screenshots (Anti-Scam)", "Bypass blokir screenshot (FLAG_SECURE) di chat, foto, & story terkunci.", NoxConfig.allowScreenshots(), NoxConfig::setAllowScreenshots);
